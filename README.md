@@ -1,5 +1,5 @@
 # Horus true config
-Deprecated networking scripts allowing for DNS over Tor
+Networking scripts allowing for DNS over Tor
 
 There are several ways to have your own private domains inside Tor; here's mine.
 The idea is simple: **one onion service** in front of an Apache, and Apache hands each visit to one of your local sites by the name the browser typed.
