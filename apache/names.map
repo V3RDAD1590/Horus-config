@@ -1,0 +1,5 @@
+# names.map -- one line per site: the name as the browser types it, then where it lives.
+# Small letters only (the gateway lowers the Host before it looks).
+blog.project        127.0.0.2:80
+www.blog.project    127.0.0.2:80
+notes.project       127.0.0.3:80

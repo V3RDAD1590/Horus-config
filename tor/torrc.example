@@ -1,0 +1,29 @@
+## Horus Config -- torrc (one tor does both halves: the onion that serves, the names that reach it)
+## Windows:  tor.exe -f C:\horus\tor\torrc        Linux:  tor -f /etc/tor/torrc  (or the service)
+
+SocksPort 127.0.0.1:9050
+DataDirectory C:/horus/tor/data
+
+## -- the server half: your sites behind ONE onion service ------------------------------------------------
+## Tor writes the onion's keys and its name (hostname) into this folder on first start. NEVER publish it.
+HiddenServiceDir C:/horus/tor/hs/project
+HiddenServicePort 80 127.0.0.1:8080
+
+## -- the client half: friendly names -> that onion --------------------------------------------------------
+## After the first start, put the 56-sign name from C:/horus/tor/hs/project/hostname here.
+## Every name that ends in .project goes to the same onion; Apache tells them apart by the Host header.
+MapAddress *.project REPLACE_WITH_YOUR_56_SIGN_NAME.onion
+
+## -- optional: DNS through tor (only for programs that cannot do SOCKS with remote DNS) ---------------
+## A lookup of blog.project returns a stand-in address from 127.192.0.0/10 and tor remembers which name
+## it stands for. Only a connection that reaches tor again (TransPort, Linux) can use that address.
+DNSPort 127.0.0.1:9053
+AutomapHostsOnResolve 1
+AutomapHostsSuffixes .exit,.onion,.project
+#VirtualAddrNetworkIPv4 127.192.0.0/10      (the default)
+#TransPort 127.0.0.1:9040                    (Linux only, see README: "Linux, todo el sistema")
+
+## -- optional: the real lock. Only clients holding a key can even find the onion --------------------------
+## Server: one file per friend in C:/horus/tor/hs/project/authorized_clients/<friend>.auth
+## Client: the private half in the folder below, as <anything>.auth_private (tools/gen_client_auth.py)
+#ClientOnionAuthDir C:/horus/tor/onion_auth
