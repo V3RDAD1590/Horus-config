@@ -206,5 +206,7 @@ Firefox finds nothing              "Proxy DNS when using SOCKS v5" not ticked
 
 ## Note
  **Never share the `hs/` folder or an `.auth_private`.**
+ 
+[![DOI](https://zenodo.org/badge/github/1500008943.svg)](https://doi.org/10.5281/zenodo.25312516)
 
 *"Knowledge is free"*
