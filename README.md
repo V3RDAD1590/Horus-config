@@ -12,7 +12,7 @@ Firefox ──SOCKS5 (remote DNS)──> tor :9050 ──MapAddress *.project─
                                                                      └─> 127.0.0.3  notes.project
 ```
 
-I wrote this is from memory as an example so **don't copy it**. 
+I wrote this from memory as an example so **don't copy it**. 
 ```
 <VirtualHost 127.0.0.1:8080>
     ServerName 3g2upl4pq6kufc4m.onion
@@ -52,15 +52,15 @@ MapAddress shas8sjelokicolaEs5.clos 3g2upl4pq6kufc4m.onion
 - **Tor**: on Windows the *Tor Expert Bundle* (`tor.exe`), on Linux the `tor` pkg.
 - **Apache 2.4** with `mod_rewrite`, `mod_proxy` and `mod_proxy_http`.
 - **Firefox** (or Tor Browser).
-- Python if you want client keys (step 5).
+- Python if you want client keys (see *Invite-only*).
 
 The example folder is `C:/horus/`. Copy this repository's files like this:
 
 ```
-C:/horus/tor/torrc                 
-C:/horus/apache/horus-gateway.conf 
-C:/horus/apache/names.map          
-C:/horus/sites/blog/index.html
+C:/horus/tor/torrc                 <- tor/torrc.example
+C:/horus/apache/horus-gateway.conf <- apache/horus-gateway.conf
+C:/horus/apache/names.map          <- apache/names.map
+C:/horus/sites/blog/index.html     (your sites)
 C:/horus/sites/notes/index.html
 ```
 
@@ -131,7 +131,7 @@ With the `*`, every `.project` name goes to the same onion; Apache tells them ap
   TCP    127.0.0.1:9050         0.0.0.0:0              LISTENING       8520
 ```
 
-(On Linux: `netstat -lntup` or `ss -lntp`.) And the whole path, no browser:
+(On Linux: `netstat -lntup` or `ss -lntp`. With Tor Browser's tor, the port is **9150**, not 9050.) And the whole path, no browser:
 
 ```
 #curl --socks5-hostname 127.0.0.1:9050 http://blog.project/
@@ -164,6 +164,8 @@ The `.project` names are **not secret**: anyone with your onion can send `Host: 
 - `friend.auth_private` → to the friend, in the folder his `ClientOnionAuthDir` names (over a separate channel; it's his key).
 
 Restart both Tor processes.
+
+(This replaces the old v2 `HiddenServiceAuthorizeClient stealth …`, which Tor now skips as obsolete.)
 
 ## DNS over Tor
 
@@ -198,7 +200,7 @@ plus your resolver sending only `.project` to Tor (dnsmasq: `server=/project/127
 curl to 8080 gives 404             the name isn't in names.map (or has capitals in the map)
 curl to 8080 gives 502/503         the 127.0.0.x site isn't listening
 --socks5-hostname hangs and fails  Tor hasn't published the onion yet; wait, or MapAddress miscopied
-Firefox searches instead of opening  step 4.6 missing, or type http:// in front
+Firefox searches instead of opening  the about:config line of "in Firefox" missing, or type http:// in front
 Firefox finds nothing              "Proxy DNS when using SOCKS v5" not ticked
 ```
 
